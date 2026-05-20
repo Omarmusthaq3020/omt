@@ -1,0 +1,5 @@
+﻿NAME,RESOURCE GROUP,LOCATION,OPERATING SYSTEM,SIZE,PUBLIC IP ADDRESS,VIRTUAL NETWORK,VNET RG,PRIVATE IP ADDRESS,SUBNET,DISKS,TAGS,AVAILABILITY ZONE
+vm1,aws-azure-centralindia,Central India,Linux,Standard_D2s_v3,,flexify-vnet,aws-azure,10.0.0.4,default,1,"{""autostart"":""yes"",""migrate"":""yes""}",1
+vm2,new,Central India,Linux,Standard_D2s_v3,20.40.43.46,flexify-vnet,aws-azure,10.0.0.5,default,1,"{""autostart"":""yes""}",1
+vm3-2,new,Central India,Linux,Standard_D2s_v3,,flexify-vnet,aws-azure,10.0.0.6,default,0,null,2
+vm3-3,new,Central India,Linux,Standard_D2s_v3,4.187.131.193,flexify-vnet,aws-azure,10.0.0.7,default,0,null,3

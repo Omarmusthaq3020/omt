@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir \"c:\\\\Users\\\\Omar Musthaq\\\\OneDrive - G7 CR Technologies India Pvt Ltd\\\\Documents\\\\OMT\")",
+      "Bash(dir \"c:\\\\Users\\\\Omar Musthaq\\\\OneDrive - G7 CR Technologies India Pvt Ltd\\\\Documents\\\\OMT\\\\VM-migration-snapshot-approach-claude\")",
+      "Bash(dir \"c:\\\\Users\\\\Omar Musthaq\\\\OneDrive - G7 CR Technologies India Pvt Ltd\\\\Documents\\\\OMT\\\\azure-assessment-gpt\")",
+      "Bash(dir \"c:\\\\Users\\\\Omar Musthaq\\\\OneDrive - G7 CR Technologies India Pvt Ltd\\\\Documents\\\\OMT\\\\VM-migration-snapshot-approach-claude\\\\frontend\")",
+      "Bash(dir \"c:\\\\Users\\\\Omar Musthaq\\\\OneDrive - G7 CR Technologies India Pvt Ltd\\\\Documents\\\\OMT\\\\VM-migration-snapshot-approach-claude\\\\backend\")",
+      "Bash(dir \"c:\\\\Users\\\\Omar Musthaq\\\\OneDrive - G7 CR Technologies India Pvt Ltd\\\\Documents\\\\OMT\\\\azure-assessment-gpt\\\\azure-assessment\")",
+      "Bash(dir \"c:\\\\Users\\\\Omar Musthaq\\\\OneDrive - G7 CR Technologies India Pvt Ltd\\\\Documents\\\\OMT\\\\azure-assessment-gpt\\\\azure-assessment\\\\AzureAssessment\")",
+      "Bash(dir \"c:\\\\Users\\\\Omar Musthaq\\\\OneDrive - G7 CR Technologies India Pvt Ltd\\\\Documents\\\\OMT\\\\azure-assessment-gpt\\\\azure-assessment\\\\AzureAssessment\\\\frontend\")",
+      "Bash(dir \"c:\\\\Users\\\\Omar Musthaq\\\\OneDrive - G7 CR Technologies India Pvt Ltd\\\\Documents\\\\OMT\\\\azure-assessment-gpt\\\\azure-assessment\\\\AzureAssessment\\\\backend\")",
+      "Bash(dir \"c:\\\\Users\\\\Omar Musthaq\\\\OneDrive - G7 CR Technologies India Pvt Ltd\\\\Documents\\\\OMT\\\\azure-assessment-gpt\\\\azure-assessment\\\\AzureAssessment\\\\frontend\\\\src\")",
+      "Bash(dir \"c:\\\\Users\\\\Omar Musthaq\\\\OneDrive - G7 CR Technologies India Pvt Ltd\\\\Documents\\\\OMT\\\\azure-assessment-gpt\\\\azure-assessment\\\\AzureAssessment\\\\frontend\\\\src\\\\components\")",
+      "Bash(dir \"c:\\\\Users\\\\Omar Musthaq\\\\OneDrive - G7 CR Technologies India Pvt Ltd\\\\Documents\\\\OMT\\\\azure-assessment-gpt\\\\azure-assessment\\\\AzureAssessment\\\\frontend\\\\src\\\\pages\")",
+      "PowerShell($path = \"c:\\\\Users\\\\Omar Musthaq\\\\OneDrive - G7 CR Technologies India Pvt Ltd\\\\Documents\\\\OMT\\\\azure-assessment-gpt\\\\azure-assessment\\\\AzureAssessment\\\\\"; Get-ChildItem -Path $path -Recurse -Directory | Select-Object -ExpandProperty FullName | % { $_ -replace [regex]::Escape\\($path\\), \"\" } | Sort-Object)"
+    ]
+  }
+}

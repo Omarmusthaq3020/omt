@@ -1,0 +1,37 @@
+# Web framework
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+python-multipart==0.0.20
+pydantic==2.10.4
+pydantic-settings==2.7.0
+
+# Azure SDKs
+msal==1.31.1
+azure-identity==1.19.0
+azure-core==1.32.0
+azure-mgmt-compute==33.0.0
+azure-mgmt-network==27.0.0
+azure-mgmt-resource==23.2.0
+azure-mgmt-subscription==3.1.1
+
+# AWS SDK (assessment)
+boto3==1.35.93
+botocore==1.35.93
+
+# GCP SDKs (assessment)
+google-auth==2.37.0
+google-cloud-asset==3.27.1
+google-cloud-compute==1.23.0
+google-cloud-storage==2.19.0
+
+# AI / data
+openai==1.59.4
+pandas==2.2.3
+openpyxl==3.1.5
+
+# HTTP + parsing
+requests==2.32.3
+beautifulsoup4==4.12.3
+
+# SSH/SFTP (database offline migration tool)
+paramiko==3.5.0

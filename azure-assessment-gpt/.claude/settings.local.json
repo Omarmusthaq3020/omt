@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import backend.main; print\\('OK'\\)\")",
+      "Bash(python -c \"import backend.main; import backend.preflight; import backend.target_setup; import backend.manifest_reader; print\\('OK'\\)\")",
+      "Bash(python -c \"from backend.handlers.arm_template_handler import ArmTemplateHandler; from backend.handlers.vm_snapshot_handler import VmSnapshotHandler; print\\('OK'\\)\")",
+      "Bash(.venv/Scripts/python -c \"import azure.mgmt.resource; print\\(azure.mgmt.resource.__version__\\); from azure.mgmt.resource import ResourceManagementClient; print\\(dir\\(ResourceManagementClient\\)\\)\")",
+      "Bash(.venv/Scripts/pip show *)",
+      "Bash(.venv/Scripts/python -c \"from azure.mgmt.resource import ResourceManagementClient; c = [x for x in dir\\(ResourceManagementClient\\) if not x.startswith\\('_'\\)]; print\\(c\\)\")",
+      "Bash(.venv/Scripts/python -c ' *)",
+      "Bash(.venv/Scripts/pip list *)",
+      "Bash(.venv/Scripts/python -c \"from backend.handlers.arm_template_handler import ArmTemplateHandler; print\\('OK'\\)\")",
+      "Bash(.venv/Scripts/pip install *)",
+      "Bash(\"C:\\\\Users\\\\Omar Musthaq\\\\OneDrive - G7 CR Technologies India Pvt Ltd\\\\Documents\\\\VM-migration-snapshot-approach\\\\.venv\\\\Scripts\\\\pip\" install openpyxl -q)",
+      "Bash(\"C:\\\\Users\\\\Omar Musthaq\\\\OneDrive - G7 CR Technologies India Pvt Ltd\\\\Documents\\\\VM-migration-snapshot-approach\\\\.venv\\\\Scripts\\\\python\" -c \"from backend.handlers.arm_template_handler import ArmTemplateHandler; print\\('OK'\\)\")",
+      "Bash(\"C:\\\\Users\\\\Omar Musthaq\\\\OneDrive - G7 CR Technologies India Pvt Ltd\\\\Documents\\\\VM-migration-snapshot-approach\\\\.venv\\\\Scripts\\\\python\" -c \"import backend.main; print\\('OK'\\)\")",
+      "Bash(python -c ' *)"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+services:
+  orchestrator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: om-migration-orchestrator:latest
+    container_name: om-migration-orchestrator
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    volumes:
+      - runtime-data:/app/runtime
+
+volumes:
+  runtime-data:

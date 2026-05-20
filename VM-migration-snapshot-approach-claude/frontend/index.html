@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure VM Migration Studio</title>
+    <link rel="stylesheet" href="/static/style.css?v=20260507-public-ip-move">
+</head>
+<body>
+    <div class="shell">
+        <header class="hero">
+            <div>
+                <p class="eyebrow">Azure Snapshot Migration</p>
+                <h1>Sign in once, review the generated source inventory, then migrate.</h1>
+                <p class="hero-copy">
+                    The app signs in with device code, lets you choose both subscriptions from the same account, generates the VM CSV from the source subscription, and prepares the required target resource group and network resources automatically.
+                </p>
+            </div>
+            <div class="status-panel">
+                <span class="status-label">Current Session</span>
+                <strong id="auth-summary">Not signed in</strong>
+            </div>
+        </header>
+
+        <main class="layout">
+            <section class="card auth-card">
+                <div class="section-heading">
+                    <h2>Authentication</h2>
+                    <p>Use a single device-code sign-in, then choose source and target subscriptions from the returned list.</p>
+                </div>
+
+                <div class="auth-grid single-auth">
+                    <article class="auth-box">
+                        <label for="tenant-id">Tenant ID (optional)</label>
+                        <input id="tenant-id" type="text" placeholder="organizations or a tenant GUID">
+                        <button id="login-btn">Sign In</button>
+                        <div id="device-code" class="device-code hidden">
+                            <p>Open <a id="verification-link" href="#" target="_blank" rel="noopener noreferrer">the Microsoft sign-in page</a> and enter this code:</p>
+                            <div class="device-code-row">
+                                <div id="device-code-value" class="device-code-value"></div>
+                                <button id="copy-code-btn" type="button" class="secondary copy-btn">Copy Code</button>
+                            </div>
+                            <p class="device-code-note">Waiting for authentication to complete.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="card config-card">
+                <div class="section-heading">
+                    <h2>Subscriptions</h2>
+                    <p>Select the source and target subscriptions after sign-in. Then generate the source VM inventory for review.</p>
+                </div>
+
+                <div class="config-grid">
+                    <div>
+                        <label for="source-subscription">Source Subscription</label>
+                        <select id="source-subscription">
+                            <option value="">Sign in first</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="source-rg">Source Resource Group Filter</label>
+                        <select id="source-rg">
+                            <option value="">All resource groups</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="target-subscription">Target Subscription</label>
+                        <select id="target-subscription">
+                            <option value="">Sign in first</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="threads">Concurrent Threads</label>
+                        <select id="threads">
+                            <option value="2">2</option>
+                            <option value="4" selected>4</option>
+                            <option value="8">8</option>
+                        </select>
+                    </div>
+                    <div class="button-stack">
+                        <button id="generate-inventory-btn" class="secondary" disabled>Generate Source CSV</button>
+                        <button id="start-btn" disabled>Approve And Start Migration</button>
+                        <button id="cancel-all-btn" class="danger" disabled>Cancel All</button>
+                        <button id="move-public-ips-btn" class="secondary" disabled>Move Public IPs</button>
+                        <button id="delete-snapshots-btn" class="danger" disabled>Delete Target Snapshots</button>
+                    </div>
+                </div>
+
+                <div id="file-info" class="file-info hidden">
+                    <strong id="filename"></strong>
+                    <span><span id="vm-count">0</span> VM entries ready for review</span>
+                </div>
+                <div id="subscription-warning" class="warning-box hidden"></div>
+            </section>
+
+            <section class="card table-card">
+                <div class="section-heading">
+                    <h2>Review Inventory</h2>
+                    <p>Edit any values before approval. The reviewed rows are the ones used for migration and written back to the generated CSV file.</p>
+                </div>
+                <div class="table-tools">
+                    <input id="vm-search" type="text" placeholder="Search VM name..." />
+                    <button id="download-csv-btn" type="button" class="secondary" disabled>Download CSV</button>
+                    <button id="upload-csv-btn" type="button" class="secondary">Upload CSV</button>
+                    <input id="upload-csv-input" type="file" accept=".csv,text/csv" class="hidden" />
+                </div>
+                <div class="table-wrap">
+                    <table class="vm-list">
+                        <thead id="vm-table-head"></thead>
+                        <tbody id="vm-rows">
+                            <tr id="empty-state">
+                                <td>Generate the source CSV to review VM details.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="card console-card">
+                <div class="section-heading">
+                    <h2>Activity Log</h2>
+                    <p>Authentication, inventory generation, prerequisite handling, and migration progress appear here.</p>
+                </div>
+                <div id="console" class="console">
+                    <p>> UI ready. Sign in to start.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="inventory-choice-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <h3>Source Inventory Generated</h3>
+            <p id="inventory-choice-message"></p>
+            <div class="modal-actions">
+                <button id="inventory-choice-download" type="button" class="secondary">Download CSV</button>
+                <button id="inventory-choice-load" type="button">Load In UI</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="marketplace-terms-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <h3>Marketplace Terms Required</h3>
+            <p id="marketplace-terms-message"></p>
+            <ul id="marketplace-terms-list" class="modal-list"></ul>
+            <div class="modal-actions">
+                <button id="marketplace-terms-cancel" type="button" class="secondary">Cancel</button>
+                <button id="marketplace-terms-accept" type="button">Accept And Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="snapshot-cleanup-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <h3>Delete Target Snapshots</h3>
+            <p>
+                Delete snapshots created in the target subscription for VMs that completed migration.
+                Source VM disks and source snapshots will not be deleted.
+            </p>
+            <div class="modal-actions">
+                <button id="snapshot-cleanup-cancel" type="button" class="secondary">Cancel</button>
+                <button id="snapshot-cleanup-confirm" type="button" class="danger">Delete Target Snapshots</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js?v=20260507-public-ip-move-errors"></script>
+</body>
+</html>

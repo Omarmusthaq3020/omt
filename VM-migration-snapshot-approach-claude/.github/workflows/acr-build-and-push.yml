@@ -1,0 +1,31 @@
+name: Build and push Docker image to ACR
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Login to Azure CLI
+        uses: azure/login@v1
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Set up Qemu and Docker Buildx
+        uses: docker/setup-buildx-action@v2
+
+      - name: Login to ACR
+        run: |
+          az acr login -n ${{ env.ACR_NAME }}
+        env:
+          ACR_NAME: ${{ secrets.ACR_NAME }}
+
+      - name: Build and push image
+        uses: docker/build-push-action@v5
+        with:
+          push: true
+          tags: ${{ secrets.ACR_NAME }}.azurecr.io/vmmigrate:latest
